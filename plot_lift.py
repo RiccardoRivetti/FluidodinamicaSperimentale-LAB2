@@ -34,6 +34,7 @@ def plot_lift_coefficient(alpha, CL_mean, CL_unc, alpha_xfoil, CL_xfoil, show_pl
 
     plt.xlim((np.min(alpha),np.max(alpha)))
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.legend(fontsize=12,loc="upper left")
     plt.xlabel(r"$\alpha$ [deg]",fontsize=14)

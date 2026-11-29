@@ -17,6 +17,7 @@ def plot_wake_velocity_profile(z,v_hw,show_plot):
 
     plt.xlim((12,24))
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.xlabel("$V_{wake}$ [m/s]",fontsize=14)
     plt.ylabel("$z$ [mm]",fontsize=14)
@@ -33,6 +34,7 @@ def plot_turbulence_intensity(z,I_u,show_plot):
 
     ax.plot(I_u*100,z,label="Misura sperimentale",marker="s",color=bluepoli1,clip_on=False)
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     # plt.legend(fontsize=12,loc="upper left")
     plt.xlabel("$I_u$ [%]",fontsize=14)

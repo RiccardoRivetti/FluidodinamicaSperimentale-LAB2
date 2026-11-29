@@ -73,6 +73,7 @@ def plot_wake_velocity(heights, time, V_wake, show_plot):
     plt.xlim((0,5))
     plt.ylim((10,20))
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.legend(fontsize=12,loc="lower left")
     plt.xlabel("Time [s]",fontsize=14)
@@ -92,6 +93,7 @@ def plot_wake_spectrum(heights, frequency, amplitude, show_plot):
         axs[i].plot(frequency[:,i],amplitude[:,i],label=f"z = {heights[i]:.1f} mm",color=colors_poli[i],linewidth=1)
 
         axs[i].set_xlim((0,np.max(frequency[:,i])))
+        axs[i].set_axisbelow(True)
         axs[i].grid(True,linestyle="--",alpha=0.4)
         axs[i].legend(fontsize=12,loc="upper right")
         axs[i].set_ylabel("$|V_{wake}|$ [m/s]",fontsize=14)
@@ -114,6 +116,7 @@ def plot_energy_spectrum(k, Ek, K41, z, show_plot):
     plt.xlim((1e1,1e4))
     plt.ylim((1e-7,1e-2))
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.legend(fontsize=12,loc="lower left")
     plt.xlabel("$k$ [rad/m]",fontsize=14)

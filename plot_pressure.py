@@ -124,6 +124,7 @@ def plot_pressure_taps(x_airfoil, y_airfoil, x_taps, y_taps, show_plot):
     ax.set_aspect("equal")
     plt.ylim((-0.2, 0.3))
 
+    ax.set_axisbelow(True)
     plt.grid(True, linestyle="--", alpha=0.4)
     plt.xlabel("x/c [-]", fontsize=14)
     plt.ylabel("y/c [-]", fontsize=14)
@@ -148,6 +149,7 @@ def plot_pressure_coefficient(x_taps, Cp_mean, Cp_unc, x_xfoil, Cp_xfoil, alpha,
 
     ax.invert_yaxis()
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.xlabel("x/c [-]",fontsize=14)
     plt.ylabel("$C_p$ [-]",fontsize=14)
@@ -180,6 +182,7 @@ def plot_airfoil_pressure(x_airfoil, y_airfoil, x_taps, y_taps, Cp_mean, alpha, 
     ax.autoscale_view()
     ax.set_aspect("equal")
 
+    ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.xlabel("x/c [-]",fontsize=14)
     plt.ylabel("y/c [-]",fontsize=14)
