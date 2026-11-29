@@ -43,6 +43,30 @@ def split_surfaces(x):
 
     return up, low
 
+def draw_tap(ax, x0, y0, x_airfoil, y_airfoil, label=None):
+    # Divide upper and lower surface and find tap position
+    idx_le = np.where((x_airfoil == 0) & (y_airfoil == 0))[0][0]
+    if y0 >= 0:
+        xx = x_airfoil[:idx_le]
+        yy = y_airfoil[:idx_le]
+        idx = np.searchsorted(-xx, -x0)
+        bluepoli = bluepoli1
+    else:
+        xx = x_airfoil[idx_le:]
+        yy = y_airfoil[idx_le:]
+        idx = np.searchsorted(xx, x0)
+        bluepoli = bluepoli2
+
+    # Compute the interval in which the tap sits
+    xx1, xx2 = xx[idx-1], xx[idx]
+    yy1, yy2 = yy[idx-1], yy[idx]
+
+    # Compute segment midpoint
+    xm, ym = (xx1+xx2)/2, (yy1+yy2)/2
+
+    # Draw point
+    ax.plot(xm, ym, color=bluepoli, linewidth=2, linestyle="none", marker="o", label=label, zorder=2)
+
 def draw_arrow(ax, x0, y0, x_airfoil, y_airfoil, magnitude):
     # Divide upper and lower surface and find tap position
     idx_le = np.where((x_airfoil == 0) & (y_airfoil == 0))[0][0]
@@ -80,6 +104,37 @@ def draw_arrow(ax, x0, y0, x_airfoil, y_airfoil, magnitude):
     ax.quiver(x_start, y_start, ux, uy, angles="xy", scale_units="xy", scale=1, color=bluepoli2, width=0.005, zorder=0)
     return (x_start, y_start), (x_start + ux, y_start + uy)
 
+def plot_pressure_taps(x_airfoil, y_airfoil, x_taps, y_taps, show_plot):
+    fig, ax = plt.subplots()
+
+    # Plot airfoil
+    ax.plot(x_airfoil, y_airfoil, color="k", zorder=1, linewidth=2)
+
+    # Plot taps (label only on first)
+    labels = {True: "Dorso", False: "Ventre"}
+    labeled = {True: False, False: False}
+    for i in range(len(x_taps)):
+        upper = y_taps[i] >= 0
+        label = None
+        if not labeled[upper]:
+            label = labels[upper]
+            labeled[upper] = True
+        draw_tap(ax, x_taps[i], y_taps[i], x_airfoil, y_airfoil, label=label)
+
+    ax.set_aspect("equal")
+    plt.ylim((-0.2, 0.3))
+
+    plt.grid(True, linestyle="--", alpha=0.4)
+    plt.xlabel("x/c [-]", fontsize=14)
+    plt.ylabel("y/c [-]", fontsize=14)
+    plt.legend(fontsize=12, loc="upper right")
+
+    plt.savefig(f"./Figures/taps_positions.png", dpi=300, bbox_inches="tight")
+    plt.savefig(f"./Figures/taps_positions.pdf", bbox_inches="tight")
+
+    if show_plot:
+        plt.show()
+
 def plot_pressure_coefficient(x_taps, Cp_mean, Cp_unc, x_xfoil, Cp_xfoil, alpha, show_plot):
     x_up, x_low = split_surfaces(x_taps)
     Cp_mean_up, Cp_mean_low = split_surfaces(Cp_mean)
@@ -112,7 +167,7 @@ def plot_airfoil_pressure(x_airfoil, y_airfoil, x_taps, y_taps, Cp_mean, alpha, 
     fig, ax = plt.subplots()
 
     # Plot airfoil
-    ax.plot(x_airfoil,y_airfoil,color=bluepoli1,zorder=1,linewidth=2)
+    ax.plot(x_airfoil,y_airfoil,color="k",zorder=1,linewidth=2)
 
     # Plot arrows
     pts = [] # Initialize points to dinamically adjust axes limits
@@ -160,6 +215,9 @@ def main():
     # Import airfoil coordinates
     x_airfoil, y_airfoil = import_coordinates("./Data/NACA23012.csv")
 
+    # Plot pressure taps position
+    plot_pressure_taps(x_airfoil, y_airfoil, x_taps, y_taps, show_plot)
+    
     # Plot pressure coefficient
     plot_pressure_coefficient(x_taps,Cp_mean,Cp_unc,x_xfoil,Cp_xfoil,alpha,show_plot)
     plot_airfoil_pressure(x_airfoil,y_airfoil,x_taps,y_taps,Cp_mean,alpha,show_plot)
