@@ -65,7 +65,14 @@ def get_freestream(V, edge_frac=0.20, k=3):
         raise ValueError("Too few points outside the wake")
 
     # Return the mean of the points outside of the wake
-    return V[outside].mean()
+    return V[outside].mean(), w
+
+def get_wake_width(z, V, edge_idx):
+    width = z[edge_idx[-1]+1] - z[edge_idx[0]-1]
+    max_idx = np.argmin(V)
+    center = z[max_idx]
+
+    return width, center
 
 def get_drag_coefficient(z,V_wt,V_wake):
     V_wake = np.asarray(V_wake, dtype=float)
@@ -105,23 +112,29 @@ def main():
     alpha = 10
 
     # Compute freestream wind tunnel velocity
-    V_wt = get_freestream(v_hw_mean)
+    V_wt, edge_idx = get_freestream(v_hw_mean)
+
+    # Print wake geometric data
+    width, center = get_wake_width(z,v_hw_mean,edge_idx)
+    print("----------------------------------------------------")
+    print(f" The wake is {width} mm wide, with center in z = {center}")
 
     # Compute drag
     CD_computed = get_drag_coefficient(z,V_wt,v_hw_mean)
     CD_corrected = get_drag_correction(CD_computed,V_wt)
     CD_xfoil = import_xfoil_CD(xfoil_file,alpha)
-    print("-------------------------")
-    print(f"AoA: {alpha} deg")
-    print(f"Computed CD:  {CD_computed:.5f}")
-    print(f"Corrected CD: {CD_corrected:.5f}")
-    print(f"Xfoil CD:     {CD_xfoil}")
-    print("-------------------------")
+    print("----------------------------------------------------")
+    print(f" AoA: {alpha} deg")
+    print(f" Computed CD:  {CD_computed:.5f}")
+    print(f" Corrected CD: {CD_corrected:.5f}")
+    print(f" Xfoil CD:     {CD_xfoil}")
+    print("----------------------------------------------------")
 
     # Export wake data
     V_wt_array = V_wt*np.ones(len(z))
     export_wake_data(output_folder+"/wake.csv", z, V_wt_array, f_s, v_hw_mean, v_hw_std, I_u)
-    print(f"Wrote wake file in {output_folder}")
+    print(f" Wrote wake file in {output_folder}")
+    print("----------------------------------------------------")
 
 if __name__ == "__main__":
     main()
