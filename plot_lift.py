@@ -23,14 +23,15 @@ def import_xfoil_data(filename):
 
     return alpha, CL
 
-def plot_lift_coefficient(alpha, CL_mean, CL_unc, alpha_xfoil, CL_xfoil, show_plot):
+def plot_lift_coefficient(alpha, CL_mean, CL_unc, alpha_xfoil, CL_xfoil, show_plot, CLa_TAT=0.1097, a_L0=-1.0936):
     fig, ax = plt.subplots()
 
     ax.plot(alpha,CL_mean,label="Misura sperimentale",
                 marker="s",color=bluepoli1,zorder=2,clip_on=False)
-    ax.fill_between(alpha, CL_mean-CL_unc, CL_mean+CL_unc, color=bluepoli1, alpha=.5,
+    ax.fill_between(alpha, CL_mean-CL_unc, CL_mean+CL_unc, color=bluepoli1, alpha=.25,
                     linewidth=0, label="I.C. 95%", zorder=1)
     ax.plot(alpha_xfoil,CL_xfoil,label="xfoil",color=bluepoli2,linestyle="--",zorder=0)
+    ax.plot(alpha,CLa_TAT*(alpha-a_L0),label="Teoria profili sottili",color=bluepoli3,linestyle="-.",zorder=0)
 
     plt.xlim((np.min(alpha),np.max(alpha)))
 
