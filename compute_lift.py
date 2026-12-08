@@ -1,6 +1,7 @@
 import numpy as np
 import argparse
 from pathlib import Path
+from scipy import stats
 from experimental_setup import *
 
 K_WT = 1.159701 # Calibration constant of wind tunnel
@@ -75,6 +76,22 @@ def get_coefficient_stats(coeff,q,S_weights):
 
     return coeff_mean, coeff_unc, u_A, u_B
 
+def get_lift_slope(alpha, CL, bounds=(-4,4)):
+    idx0 = np.where(alpha == bounds[0])[0][0]
+    idx1 = np.where(alpha == bounds[1])[0][0]
+
+    x = alpha[idx0:idx1+1]
+    y = CL[idx0:idx1+1]
+
+    regr = stats.linregress(x,y)
+    slope = regr.slope
+
+    # Difference with thin airfoil theory
+    slope_TAT = 0.1097 # deg^-1
+    delta = np.abs((slope - slope_TAT)/slope_TAT)*100
+
+    return slope, delta
+
 def write_coefficient_file(filename,matrix):
     header = "Alpha,Mean,Unc,u_A,u_B"
     np.savetxt(filename,matrix,delimiter=",",fmt="%.6e",header=header,comments="")
@@ -119,9 +136,17 @@ def main():
         CL_MATRIX[i,1:] = [CL_mean, CL_unc, CL_u_A, CL_u_B]
         i += 1
 
+    # Compute lift slope and compare it to thin airfoil theory
+    CLa, delta_TAT = get_lift_slope(CL_MATRIX[:,0],CL_MATRIX[:,1])
+    print("----------------------------------------------------")
+    print(f" CL_alpha = {CLa:.4f}")
+    print(f" Error from Thin Airfoil Theory = {delta_TAT:.2f}%")
+    print("----------------------------------------------------")
+
     # Write results in files
     write_coefficient_file(output_folder+"/CL.csv",CL_MATRIX)
-    print(f"Wrote CL file in {output_folder}")
+    print(f" Wrote CL file in {output_folder}")
+    print("----------------------------------------------------")
 
 if __name__ == "__main__":
     main()
