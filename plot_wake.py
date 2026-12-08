@@ -19,7 +19,7 @@ def plot_wake_velocity_profile(z,v_hw,show_plot):
 
     ax.set_axisbelow(True)
     plt.grid(True,linestyle="--",alpha=0.4)
-    plt.xlabel("$V_{wake}$ [m/s]",fontsize=14)
+    plt.xlabel("$u_{wake}$ [m/s]",fontsize=14)
     plt.ylabel("$z$ [mm]",fontsize=14)
     plt.title("AoA = 10 deg",fontsize=14,loc="right")
 
@@ -54,7 +54,7 @@ def plot_together(z, v_hw, I_u, show_plot):
     axs[0].set_xlim((15,20))
     axs[0].set_axisbelow(True)
     axs[0].grid(True,linestyle="--",alpha=0.4)
-    axs[0].set_xlabel("$V_{wake}$ [m/s]",fontsize=14)
+    axs[0].set_xlabel("$u_{wake}$ [m/s]",fontsize=14)
     axs[0].set_ylabel("$z$ [mm]",fontsize=14)
     axs[0].legend(fontsize=12,loc="upper right")
 

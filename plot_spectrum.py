@@ -77,7 +77,7 @@ def plot_wake_velocity(heights, time, V_wake, show_plot):
     plt.grid(True,linestyle="--",alpha=0.4)
     plt.legend(fontsize=12,loc="lower left")
     plt.xlabel("Time [s]",fontsize=14)
-    plt.ylabel("$V_{wake}$ [m/s]",fontsize=14)
+    plt.ylabel("$u_{wake}$ [m/s]",fontsize=14)
     plt.title("AoA = 10 deg",fontsize=14,loc="right")
 
     plt.savefig(f"./Figures/wake_velocity.png", dpi=300, bbox_inches="tight")
@@ -96,7 +96,7 @@ def plot_wake_spectrum(heights, frequency, amplitude, show_plot):
         axs[i].set_axisbelow(True)
         axs[i].grid(True,linestyle="--",alpha=0.4)
         axs[i].legend(fontsize=12,loc="upper right")
-        axs[i].set_ylabel("$|V_{wake}|$ [m/s]",fontsize=14)
+        axs[i].set_ylabel("$|u_{wake}|$ [m/s]",fontsize=14)
 
     axs[0].set_title("AoA = 10 deg",fontsize=14,loc="right")
     axs[-1].set_xlabel("Frequency [Hz]",fontsize=14)
